@@ -9,7 +9,7 @@ namespace ConsoleApp1.Classes
         private string movieName = string.Empty;
 
         private double price = 0;
-
+        
         public string MovieName
         {
             get => movieName;

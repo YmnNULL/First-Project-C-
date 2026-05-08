@@ -11,6 +11,11 @@ namespace ConsoleApp1
 
             #region Part 1
 
+            Console.WriteLine("Cinema Ticket Booking System");
+            Console.WriteLine("============================");
+            Thread.Sleep(5000);
+            Console.Clear();
+
                 TicketBooking ticket01 = GetTicketBooking();
                 Console.Clear();
                 TicketBooking ticket02 = GetTicketBooking();
@@ -18,62 +23,23 @@ namespace ConsoleApp1
                 TicketBooking ticket03 = GetTicketBooking();
                 Console.Clear();
 
-                Cinema cinema = new Cinema();
+                Cinema cinema = new Cinema("My Cinema");
+                cinema.OpenCinema();
 
                 cinema.AddTicket(ticket01);
                 cinema.AddTicket(ticket02);
                 cinema.AddTicket(ticket03);
 
-                for (int i = 0; i < cinema.bookingLength; i++)
-                {
-                    if(cinema[i] == null)
-                    {
-                        continue;
-                    }
-                    Console.WriteLine($"Data Ticket {i + 1}:");
-                    cinema[i]?.PrintTicket();
-                    Console.WriteLine("====================================");
-                }
-
-            #endregion
-
-            Console.WriteLine("Press any key to exit...");
-            Console.ReadKey();
-            Console.Clear();
+                cinema.PrintAllTickets();
             
+
+            #endregion
+
+            Console.WriteLine("Press any key to exit...");
+            Console.ReadKey();
+            Console.Clear();
+
             #region Part 2
-
-                Console.WriteLine("Enter movie name to search: ");
-                string searchMovie = Console.ReadLine();
-                TicketBooking? foundTicket = cinema.GetMovieByName(searchMovie);
-                if (foundTicket != null)
-                {
-                    Console.WriteLine("Ticket found:");
-                    foundTicket.PrintTicket();
-                }
-                else
-                {
-                    Console.WriteLine("No ticket found for the specified movie.");
-                }
-            #endregion
-
-            Console.WriteLine("Press any key to exit...");
-            Console.ReadKey();
-            Console.Clear();
-
-            #region Part 3
-
-            Console.WriteLine("Total Tickets Booked: " + TicketBooking.TotalTicketsBooked);
-                Console.WriteLine("Total Tickets Sold: " + TicketBooking.GetTotalTicketsSold());
-
-
-            #endregion
-
-            Console.WriteLine("Press any key to exit...");
-            Console.ReadKey();
-            Console.Clear();
-
-            #region Part 4
 
                 Console.WriteLine($"Booking ref 01 : {BookingHelper.GenerateBookingReference()} ");
                 Console.WriteLine($"Booking ref 02 : {BookingHelper.GenerateBookingReference()} ");
@@ -84,15 +50,7 @@ namespace ConsoleApp1
             Console.ReadKey();
             Console.Clear();
 
-            #region Part 5
-
-                int numberOfTickets = 5;
-                double pricePerTicket = 80;
-                double discount = BookingHelper.CalcGroupDiscount(numberOfTickets, pricePerTicket);
-                Console.WriteLine($"Group Discount for {numberOfTickets} tickets at ${pricePerTicket} each: ${discount}"); 
-
-            #endregion
-
+            cinema.CloseCinema();
         }
 
         public static TicketType GetTypeTicket(int value)
