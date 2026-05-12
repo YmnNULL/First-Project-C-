@@ -2,9 +2,9 @@
 {
     internal class Cinema
     {
-        private TicketBooking?[] bookings = new TicketBooking?[20];
+        private Ticket?[] tickets = new Ticket?[20];
         
-        public int bookingLength => bookings.Length;
+        public int TicketsLength => tickets.Length;
 
         public string CinemaName { get; set; }
 
@@ -17,48 +17,48 @@
         }
 
 
-        public TicketBooking? this[int index]
+        public Ticket? this[int index]
         {
             get
             {
-                if (index >= 0 && index < bookings.Length)
-                    return bookings[index];
+                if (index >= 0 && index < tickets.Length)
+                    return tickets[index];
                 
                 return null;
             }
             set
             {
-                if (index >= 0 && index < bookings.Length)
-                    bookings[index] = value;
+                if (index >= 0 && index < tickets.Length)
+                    tickets[index] = value;
             }
         }
 
-        public TicketBooking? GetMovieByName(string movieName)
+        public Ticket? GetMovieByName(string movieName)
         {
             if (string.IsNullOrWhiteSpace(movieName))
                 return null;
 
-            for (int i = 0; i < bookings.Length; i++)
+            for (int i = 0; i < tickets.Length; i++)
             {
-                if (bookings[i] != null && bookings[i]?.MovieName == movieName)
+                if (tickets[i] != null && tickets[i]?.MovieName == movieName)
                 {
-                    return bookings[i];
+                    return tickets[i];
                 }
             }
 
             return null;
         }
 
-        public bool AddTicket(TicketBooking ticketBooking)
+        public bool AddTicket(Ticket ticketBooking)
         {
             if (ticketBooking == null)
                 return false;
 
-            for (int i = 0; i < bookings.Length; i++)
+            for (int i = 0; i < tickets.Length; i++)
             {
-                if (bookings[i] == null)
+                if (tickets[i] == null)
                 {
-                    bookings[i] = ticketBooking;
+                    tickets[i] = ticketBooking;
                     return true;
                 }
             }
@@ -68,11 +68,11 @@
 
         public void PrintAllTickets()
         {
-            for (int i = 0; i < bookings.Length; i++)
+            for (int i = 0; i < tickets.Length; i++)
             {
-                if (bookings[i] != null)
+                if (tickets[i] != null)
                 {
-                    bookings[i]!.PrintTicket();
+                    tickets[i]!.PrintTicket();
 
                     Console.WriteLine("----------------");
                 }
@@ -91,6 +91,11 @@
             Console.WriteLine($"{CinemaName} is now CLOSED.");
 
             Projector.Stop();
+        }
+
+        public static void ProcessTicket(Ticket t)
+        {
+            t.PrintTicket();
         }
 
     }

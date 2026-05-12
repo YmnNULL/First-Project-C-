@@ -15,6 +15,13 @@ namespace ConsoleApp1.Classes.Child_Ticket
         {
             SeatNumber = seatNumber;
         }
+
+        public override void PrintTicket()
+        {
+            base.PrintTicket();
+            Console.WriteLine($"Seat Number: {SeatNumber}");
+        }
+
          public override string ToString()
         {
             return $"[Standard Ticket] {base.ToString()}, Seat Number: {SeatNumber}";

@@ -17,6 +17,14 @@ namespace ConsoleApp1.Classes.Child_Ticket
             Is3D = is3D;
         }
 
+        public override void PrintTicket()
+        {
+            base.PrintTicket();
+
+            Console.WriteLine($"3D: {(Is3D ? "Yes" : "No")}");
+            Console.WriteLine($"Final Price: {FinalPrice}");
+        }
+
         public override string ToString()
         {
             return $"[IMAX Ticket] {base.ToString()}, 3D: {Is3D}, Final Price: {FinalPrice:C}";

@@ -1,4 +1,5 @@
 ﻿using ConsoleApp1.Classes;
+using ConsoleApp1.Classes.Child_Ticket;
 using ConsoleApp1.Enums;
 using ConsoleApp1.Structs;
 
@@ -9,48 +10,44 @@ namespace ConsoleApp1
         static void Main(string[] args)
         {
 
-            #region Part 1
-
             Console.WriteLine("Cinema Ticket Booking System");
             Console.WriteLine("============================");
             Thread.Sleep(5000);
             Console.Clear();
 
-                TicketBooking ticket01 = GetTicketBooking();
-                Console.Clear();
-                TicketBooking ticket02 = GetTicketBooking();
-                Console.Clear();
-                TicketBooking ticket03 = GetTicketBooking();
-                Console.Clear();
-
                 Cinema cinema = new Cinema("My Cinema");
                 cinema.OpenCinema();
 
+
+                StandardTicket standardTicket = new StandardTicket("B5", "Standard Movie", 10.00m);
+                VIPTicket vipTicket = new VIPTicket( true, "VIP Movie", 20.00m);
+                IMAXTicket imaxTicket = new IMAXTicket( false, "IMAX Movie", 30.00m);
+
+
+                Ticket ticket01 = GetTicketBooking();
+                
+                ticket01.SetPrice(15.00m);
+                ticket01.SetPrice(10.00m, 1.5m);
+
+                Console.Clear();
+    
+
                 cinema.AddTicket(ticket01);
-                cinema.AddTicket(ticket02);
-                cinema.AddTicket(ticket03);
-
-                cinema.PrintAllTickets();
-            
-
-            #endregion
-
-            Console.WriteLine("Press any key to exit...");
-            Console.ReadKey();
-            Console.Clear();
-
-            #region Part 2
-
-                Console.WriteLine($"Booking ref 01 : {BookingHelper.GenerateBookingReference()} ");
-                Console.WriteLine($"Booking ref 02 : {BookingHelper.GenerateBookingReference()} ");
-
-            #endregion
+                cinema.AddTicket(standardTicket);
+                cinema.AddTicket(vipTicket);
+                cinema.AddTicket(imaxTicket);
+                
+                Console.WriteLine("Current Bookings:");
+                
+                cinema.PrintAllTickets();    
+                
+                Cinema.ProcessTicket(standardTicket);
 
             Console.WriteLine("Press any key to exit...");
             Console.ReadKey();
             Console.Clear();
 
-            cinema.CloseCinema();
+                cinema.CloseCinema();
         }
 
         public static TicketType GetTypeTicket(int value)
@@ -69,7 +66,7 @@ namespace ConsoleApp1
         }
 
         #region Ask User
-        public static TicketBooking GetTicketBooking()
+        public static Ticket GetTicketBooking()
         {
             string movieName;
             Console.WriteLine("Enter data for Ticket:");
@@ -101,10 +98,10 @@ namespace ConsoleApp1
                 Console.Write("Invalid input. Enter Seat Number : ");
             }
 
-            double price;
+            decimal price;
 
             Console.Write("Enter Price: ");
-            while (!double.TryParse(Console.ReadLine(), out price))
+            while (!decimal.TryParse(Console.ReadLine(), out price))
             {
                 Console.Write("Invalid input. Enter Price : ");
             }
