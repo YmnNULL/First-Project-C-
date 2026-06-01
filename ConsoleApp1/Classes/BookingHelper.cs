@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ConsoleApp1.interfaces;
 
 namespace ConsoleApp1.Classes
 {
@@ -27,6 +23,15 @@ namespace ConsoleApp1.Classes
         {
             bookingCounter++;
             return $"BK-{bookingCounter}";
+        }
+
+        public static void PrintAll(IPrintable[] items)
+        {
+            foreach (var item in items)
+            {
+                item.Print();
+                Console.WriteLine("----------------");
+            }
         }
     }
 }

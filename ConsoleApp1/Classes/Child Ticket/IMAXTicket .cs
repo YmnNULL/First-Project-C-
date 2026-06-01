@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿using ConsoleApp1.Structs;
 namespace ConsoleApp1.Classes.Child_Ticket
 {
-    internal class IMAXTicket : Ticket
+    internal class IMAXTicket : Ticket 
     {
         public bool Is3D { get; set; }
 
@@ -17,12 +12,25 @@ namespace ConsoleApp1.Classes.Child_Ticket
             Is3D = is3D;
         }
 
-        public override void PrintTicket()
+        public override void Print()
         {
-            base.PrintTicket();
+            base.Print();
 
             Console.WriteLine($"3D: {(Is3D ? "Yes" : "No")}");
-            Console.WriteLine($"Final Price: {FinalPrice}");
+            Console.WriteLine($"Final Price: {FinalPrice:C}");
+        }
+
+        public override object Clone()
+        {
+            return new IMAXTicket(Is3D,MovieName,Price)
+            {
+                Type = Type,
+                Seat = new SeatLocation
+                {
+                    Row = Seat.Row,
+                    Number = Seat.Number
+                }
+            };
         }
 
         public override string ToString()

@@ -1,6 +1,7 @@
 ﻿using ConsoleApp1.Classes;
 using ConsoleApp1.Classes.Child_Ticket;
 using ConsoleApp1.Enums;
+using ConsoleApp1.interfaces;
 using ConsoleApp1.Structs;
 
 namespace ConsoleApp1
@@ -19,35 +20,55 @@ namespace ConsoleApp1
                 cinema.OpenCinema();
 
 
-                StandardTicket standardTicket = new StandardTicket("B5", "Standard Movie", 10.00m);
-                VIPTicket vipTicket = new VIPTicket( true, "VIP Movie", 20.00m);
-                IMAXTicket imaxTicket = new IMAXTicket( false, "IMAX Movie", 30.00m);
+                StandardTicket standardTicket = new StandardTicket("A5", "Inception", 80m);
+                standardTicket.Type = TicketType.Standard;
+                standardTicket.Seat = new SeatLocation('A', 5);
 
+                VIPTicket vipTicket = new VIPTicket(true, "Avengers", 150m);
+                vipTicket.Type = TicketType.VIP;
+                vipTicket.Seat = new SeatLocation('B', 2);
 
-                Ticket ticket01 = GetTicketBooking();
-                
-                ticket01.SetPrice(15.00m);
-                ticket01.SetPrice(10.00m, 1.5m);
+                IMAXTicket imaxTicket = new IMAXTicket(true, "Dune", 130m);
+                imaxTicket.Type = TicketType.IMAX;
+                imaxTicket.Seat = new SeatLocation('C', 8);
 
-                Console.Clear();
-    
+                standardTicket.Book();
+                vipTicket.Book();
+                imaxTicket.Book();
 
-                cinema.AddTicket(ticket01);
                 cinema.AddTicket(standardTicket);
                 cinema.AddTicket(vipTicket);
                 cinema.AddTicket(imaxTicket);
-                
-                Console.WriteLine("Current Bookings:");
-                
-                cinema.PrintAllTickets();    
-                
-                Cinema.ProcessTicket(standardTicket);
 
-            Console.WriteLine("Press any key to exit...");
-            Console.ReadKey();
+                Console.WriteLine("--- All Tickets ---");
+                cinema.PrintAllTickets();
+                Console.WriteLine();
+
             Console.Clear();
 
-                cinema.CloseCinema();
+
+                Console.WriteLine("--- Clone Test ---");
+                VIPTicket clonedVip = (VIPTicket)vipTicket.Clone();
+                clonedVip.MovieName = "Interstellar";
+
+
+                Console.Write("Original : ");
+                vipTicket.Print();
+                Console.Write("Clone    : ");
+                clonedVip.Print();
+                Console.WriteLine();
+
+
+                Console.WriteLine("--- After Cancellation ---");
+                standardTicket.Cancel();
+                standardTicket.Print();
+                Console.WriteLine();
+
+                Console.WriteLine("--- BookingHelper.PrintAll ---");
+                IPrintable[] printableTickets = { standardTicket, vipTicket, imaxTicket };
+                BookingHelper.PrintAll(printableTickets);
+
+            cinema.CloseCinema();
         }
 
         public static TicketType GetTypeTicket(int value)
@@ -66,6 +87,7 @@ namespace ConsoleApp1
         }
 
         #region Ask User
+/*
         public static Ticket GetTicketBooking()
         {
             string movieName;
@@ -108,6 +130,8 @@ namespace ConsoleApp1
 
             return new(movieName, ticketType, new SeatLocation(row, seatNumber), price);
         }
+
+*/
 
         #endregion
 

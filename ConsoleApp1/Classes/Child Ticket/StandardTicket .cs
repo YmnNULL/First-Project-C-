@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿using ConsoleApp1.Structs;
 namespace ConsoleApp1.Classes.Child_Ticket
 {
-    internal class StandardTicket : Ticket
+    internal class StandardTicket : Ticket 
     {
 
         public string SeatNumber { get; set; }
@@ -16,13 +11,26 @@ namespace ConsoleApp1.Classes.Child_Ticket
             SeatNumber = seatNumber;
         }
 
-        public override void PrintTicket()
+        public override void Print()
         {
-            base.PrintTicket();
+            base.Print();
             Console.WriteLine($"Seat Number: {SeatNumber}");
         }
 
-         public override string ToString()
+        public override object Clone()
+        {
+            return new StandardTicket(SeatNumber,MovieName, Price)
+            {
+                Type = Type,
+                Seat = new SeatLocation
+                {
+                    Row = Seat.Row,
+                    Number = Seat.Number
+                }
+            };
+        }
+
+        public override string ToString()
         {
             return $"[Standard Ticket] {base.ToString()}, Seat Number: {SeatNumber}";
         }

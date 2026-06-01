@@ -72,7 +72,7 @@
             {
                 if (tickets[i] != null)
                 {
-                    tickets[i]!.PrintTicket();
+                    tickets[i]!.Print();
 
                     Console.WriteLine("----------------");
                 }
@@ -95,7 +95,7 @@
 
         public static void ProcessTicket(Ticket t)
         {
-            t.PrintTicket();
+            t.Print();
         }
 
     }

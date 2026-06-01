@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ConsoleApp1.Structs;
 
 namespace ConsoleApp1.Classes.Child_Ticket
 {
-    internal class VIPTicket : Ticket
+    internal class VIPTicket : Ticket 
     {
         public bool LoungeAccess { get; set; }
 
@@ -19,12 +15,26 @@ namespace ConsoleApp1.Classes.Child_Ticket
             LoungeAccess = loungeAccess;
         }
 
-        public override void PrintTicket()
+        public override void Print()
         {
-            base.PrintTicket();
+            base.Print();
             Console.WriteLine($"Lounge Access: {LoungeAccess}");
             Console.WriteLine($"Price After Service Fee: {PriceAfterServiceFee:C}");
         }
+        
+        public override object Clone()
+        {
+            return new VIPTicket(LoungeAccess,MovieName,Price)
+            {
+                Type = Type,
+                Seat = new SeatLocation
+                {
+                    Row = Seat.Row,
+                    Number = Seat.Number
+                }
+            };
+        }
+
 
         public override string ToString()
         {
