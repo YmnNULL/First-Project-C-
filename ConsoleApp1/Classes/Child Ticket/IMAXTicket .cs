@@ -1,4 +1,5 @@
-﻿using ConsoleApp1.Structs;
+﻿using ConsoleApp1.Enums;
+using ConsoleApp1.Structs;
 namespace ConsoleApp1.Classes.Child_Ticket
 {
     internal class IMAXTicket : Ticket 
@@ -6,6 +7,8 @@ namespace ConsoleApp1.Classes.Child_Ticket
         public bool Is3D { get; set; }
 
         public decimal FinalPrice => Is3D ? Price + 30 : Price;
+
+        public override TicketType Type => TicketType.IMAX; 
 
         public IMAXTicket(bool is3D, string movieName, decimal price) : base(movieName, price)
         {
@@ -24,7 +27,6 @@ namespace ConsoleApp1.Classes.Child_Ticket
         {
             return new IMAXTicket(Is3D,MovieName,Price)
             {
-                Type = Type,
                 Seat = new SeatLocation
                 {
                     Row = Seat.Row,
@@ -37,6 +39,11 @@ namespace ConsoleApp1.Classes.Child_Ticket
         {
             return $"[IMAX Ticket] {base.ToString()}, 3D: {Is3D}, Final Price: {FinalPrice:C}";
 
+        }
+
+        public override decimal CalculateFinalPrice()
+        {
+            return FinalPrice;
         }
     }
 }

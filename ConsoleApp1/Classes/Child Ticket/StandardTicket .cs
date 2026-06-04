@@ -1,10 +1,13 @@
-﻿using ConsoleApp1.Structs;
+﻿using ConsoleApp1.Enums;
+using ConsoleApp1.Structs;
 namespace ConsoleApp1.Classes.Child_Ticket
 {
     internal class StandardTicket : Ticket 
     {
 
         public string SeatNumber { get; set; }
+
+        public override TicketType Type => TicketType.Standard;
 
         public StandardTicket(string seatNumber, string movieName, decimal price) : base(movieName, price)
         {
@@ -21,7 +24,6 @@ namespace ConsoleApp1.Classes.Child_Ticket
         {
             return new StandardTicket(SeatNumber,MovieName, Price)
             {
-                Type = Type,
                 Seat = new SeatLocation
                 {
                     Row = Seat.Row,
@@ -33,6 +35,11 @@ namespace ConsoleApp1.Classes.Child_Ticket
         public override string ToString()
         {
             return $"[Standard Ticket] {base.ToString()}, Seat Number: {SeatNumber}";
+        }
+
+        public override decimal CalculateFinalPrice()
+        {
+            return Price;
         }
     }
 }

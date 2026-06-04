@@ -4,11 +4,13 @@ using ConsoleApp1.Structs;
 
 namespace ConsoleApp1.Classes
 {
-    internal class Ticket : IPrintable, ICloneable
+    internal abstract class Ticket : IPrintable, ICloneable
     {
         private string movieName = string.Empty;
 
         private decimal price = 0;
+
+        public abstract decimal CalculateFinalPrice();
 
         private static int ticketCounter = 0;
 
@@ -47,7 +49,7 @@ namespace ConsoleApp1.Classes
             }
         }
 
-        public TicketType Type { get; set; }
+        public abstract TicketType Type { get; }
 
         public SeatLocation Seat { get; set; }
 
@@ -72,12 +74,11 @@ namespace ConsoleApp1.Classes
             Price = price; 
         }
 
-        public Ticket(string movieName, TicketType type, SeatLocation seat, decimal price)
+        public Ticket(string movieName, SeatLocation seat, decimal price)
         {
             TicketId = ++ticketCounter;
 
             MovieName = movieName;
-            Type = type;
             Seat = seat;
             Price = price;
         }
@@ -129,9 +130,6 @@ namespace ConsoleApp1.Classes
                    $"Status: {(IsBooked ? "Booked" : "Not Booked")}";
         }
 
-        public virtual object Clone()
-        {
-            return new Ticket(MovieName, Type, new SeatLocation { Row = Seat.Row, Number = Seat.Number }, Price);
-        }
+        public abstract object Clone();
     }
 }

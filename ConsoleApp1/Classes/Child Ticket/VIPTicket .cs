@@ -1,4 +1,5 @@
-﻿using ConsoleApp1.Structs;
+﻿using ConsoleApp1.Enums;
+using ConsoleApp1.Structs;
 
 namespace ConsoleApp1.Classes.Child_Ticket
 {
@@ -9,6 +10,8 @@ namespace ConsoleApp1.Classes.Child_Ticket
         private decimal ServiceFee { get; } = 50m;
 
         public decimal PriceAfterServiceFee => Price + ServiceFee;
+
+        public override TicketType Type => TicketType.VIP;
 
         public VIPTicket( bool loungeAccess, string movieName, decimal price) : base(movieName, price)
         {
@@ -26,7 +29,6 @@ namespace ConsoleApp1.Classes.Child_Ticket
         {
             return new VIPTicket(LoungeAccess,MovieName,Price)
             {
-                Type = Type,
                 Seat = new SeatLocation
                 {
                     Row = Seat.Row,
@@ -41,5 +43,9 @@ namespace ConsoleApp1.Classes.Child_Ticket
             return $"[VIP Ticket] {base.ToString()}, Lounge Access: {LoungeAccess}, Price After Service Fee: {PriceAfterServiceFee:C}";
         }
 
+        public override decimal CalculateFinalPrice()
+        {
+            return PriceAfterServiceFee;
+        }
     }
 }

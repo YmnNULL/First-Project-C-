@@ -1,14 +1,12 @@
 ﻿namespace ConsoleApp1.Classes
 {
-    internal class Cinema
+    internal partial class Cinema
     {
         private Ticket?[] tickets = new Ticket?[20];
         
         public int TicketsLength => tickets.Length;
 
         public string CinemaName { get; set; }
-
-        public Projector Projector { get; }
 
         public Cinema(string cinemaName)
         {
@@ -33,22 +31,6 @@
             }
         }
 
-        public Ticket? GetMovieByName(string movieName)
-        {
-            if (string.IsNullOrWhiteSpace(movieName))
-                return null;
-
-            for (int i = 0; i < tickets.Length; i++)
-            {
-                if (tickets[i] != null && tickets[i]?.MovieName == movieName)
-                {
-                    return tickets[i];
-                }
-            }
-
-            return null;
-        }
-
         public bool AddTicket(Ticket ticketBooking)
         {
             if (ticketBooking == null)
@@ -64,39 +46,5 @@
             }
             return false;
         }
-
-
-        public void PrintAllTickets()
-        {
-            for (int i = 0; i < tickets.Length; i++)
-            {
-                if (tickets[i] != null)
-                {
-                    tickets[i]!.Print();
-
-                    Console.WriteLine("----------------");
-                }
-            }
-        }
-
-        public void OpenCinema()
-        {
-            Console.WriteLine($"{CinemaName} is now OPEN.");
-
-            Projector.Start();
-        }
-
-        public void CloseCinema()
-        {
-            Console.WriteLine($"{CinemaName} is now CLOSED.");
-
-            Projector.Stop();
-        }
-
-        public static void ProcessTicket(Ticket t)
-        {
-            t.Print();
-        }
-
     }
 }

@@ -1,7 +1,6 @@
 ﻿using ConsoleApp1.Classes;
 using ConsoleApp1.Classes.Child_Ticket;
-using ConsoleApp1.Enums;
-using ConsoleApp1.interfaces;
+using ConsoleApp1.Extensions;
 using ConsoleApp1.Structs;
 
 namespace ConsoleApp1
@@ -16,20 +15,22 @@ namespace ConsoleApp1
             Thread.Sleep(5000);
             Console.Clear();
 
+
+                // Ticket ticket = new Ticket("Movie",100);
+                // Compiler Error:
+                // Cannot create an instance of the abstract type 'Ticket'
+
                 Cinema cinema = new Cinema("My Cinema");
                 cinema.OpenCinema();
 
 
                 StandardTicket standardTicket = new StandardTicket("A5", "Inception", 80m);
-                standardTicket.Type = TicketType.Standard;
                 standardTicket.Seat = new SeatLocation('A', 5);
 
                 VIPTicket vipTicket = new VIPTicket(true, "Avengers", 150m);
-                vipTicket.Type = TicketType.VIP;
                 vipTicket.Seat = new SeatLocation('B', 2);
 
                 IMAXTicket imaxTicket = new IMAXTicket(true, "Dune", 130m);
-                imaxTicket.Type = TicketType.IMAX;
                 imaxTicket.Seat = new SeatLocation('C', 8);
 
                 standardTicket.Book();
@@ -40,50 +41,25 @@ namespace ConsoleApp1
                 cinema.AddTicket(vipTicket);
                 cinema.AddTicket(imaxTicket);
 
-                Console.WriteLine("--- All Tickets ---");
-                cinema.PrintAllTickets();
-                Console.WriteLine();
+                Ticket[] tickets = { standardTicket, vipTicket, imaxTicket};
 
-            Console.Clear();
-
-
-                Console.WriteLine("--- Clone Test ---");
-                VIPTicket clonedVip = (VIPTicket)vipTicket.Clone();
-                clonedVip.MovieName = "Interstellar";
+                foreach (Ticket ticket in tickets)
+                {
+                    Console.WriteLine($"{ticket.MovieName} -> {ticket.CalculateFinalPrice():C}");
+                }
 
 
-                Console.Write("Original : ");
-                vipTicket.Print();
-                Console.Write("Clone    : ");
-                clonedVip.Print();
-                Console.WriteLine();
+
+                string receipt = standardTicket.GenerateReceipt();
+                Console.WriteLine(receipt);
 
 
-                Console.WriteLine("--- After Cancellation ---");
-                standardTicket.Cancel();
-                standardTicket.Print();
-                Console.WriteLine();
+                decimal totalRevenue = tickets.CalculateRevenue();
 
-                Console.WriteLine("--- BookingHelper.PrintAll ---");
-                IPrintable[] printableTickets = { standardTicket, vipTicket, imaxTicket };
-                BookingHelper.PrintAll(printableTickets);
+                Console.WriteLine($"Total Revenue: {totalRevenue:C}");
+
 
             cinema.CloseCinema();
-        }
-
-        public static TicketType GetTypeTicket(int value)
-        {
-            switch (value)
-            {
-                case 0:
-                    return TicketType.Standard;
-                case 1:
-                    return TicketType.VIP;
-                case 2:
-                    return TicketType.IMAX;
-                default:
-                    return TicketType.Standard;
-            }
         }
 
         #region Ask User
